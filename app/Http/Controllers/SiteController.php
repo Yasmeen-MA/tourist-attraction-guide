@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class SiteController extends Controller
+{
+    public function home()
+    {
+        $heroData = [
+            'title' => 'من أخفض بقعة على وجه الأرض ... إلى عنان السماء في رم',
+            'subtitle' => 'مرحباً بك في المملكة الأردنية الهاشمية، حيث يلتقي كرم الضيافة بعراقة التاريخ وطبيعة لا مثيل لها.',
+            'bg_image' => 'https://plus.unsplash.com/premium_photo-1724754604549-f48d1caab92a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+        ];
+
+        $stats = [
+            'sites' => '+100 موقع أثري وسياحي',
+            'visitors' => '5 مليون سائح سنوياً',
+            'heritage' => '6 مواقع مسجلة في اليونسكو'
+        ];
+
+        $dataController = new informationController();
+        $allData = $dataController->info();
+
+        $sites = $allData['sites'];
+        $tips = $allData['tips'];
+
+        return view('home', compact('heroData', 'stats', 'sites', 'tips'));
+    }
+}
