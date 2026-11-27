@@ -37,6 +37,11 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('sites.tips') ? 'active fw-bold' : '' }}" href="{{ route('sites.tips') }}">نصائح</a>
                     </li>
+                    <li class="nav-item">
+    <a class="nav-link" href="{{ route('governorates.index') }}">
+        دليل المحافظات
+    </a>
+</li>
                 </ul>
             </div>
         </div>
