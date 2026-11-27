@@ -47,7 +47,24 @@ class InformationController extends Controller
                 'governorate' => 'معان',
                 'image' => 'https://plus.unsplash.com/premium_photo-1724754604549-f48d1caab92a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
                 'description' => 'مدينة أثرية منحوتة في الصخر الوردي وإحدى عجائب الدنيا السبع الجديدة، تجمع بين روعة الهندسة النبطية وجمال الطبيعة الصحراوية.'
-            ]
+            ],
+            [
+
+    'id' => 5,
+
+    'name' => 'جرش الأثرية',
+
+    'region' => 'north',
+
+    'type' => 'historical',
+
+    'governorate' => 'جرش',
+
+    'image' => 'https://commons.wikimedia.org/wiki/Special:FilePath/Oval_plaza_in_Jerash.jpg',
+
+    'description' => 'مدينة أثرية تتميز بالأعمدة والمسارح والمعابد الرومانية.'
+
+],
 
         ];
 
