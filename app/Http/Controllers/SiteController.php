@@ -28,4 +28,40 @@ class SiteController extends Controller
 
         return view('home', compact('heroData', 'stats', 'sites', 'tips'));
     }
+
+
+    public function index(Request $request)
+    {
+        //
+    }
+
+    public function create()
+    {
+        //
+    }
+
+    public function store(Request $request)
+    {
+        //
+    }
+
+    public function show(Site $site)
+    {
+        //
+    }
+
+    public function edit(Site $site)
+    {
+        //
+    }
+
+    public function update(Request $request, Site $site)
+    {
+        //
+    }
+
+    public function destroy(Site $site)
+    {
+        //
+    }
 }
