@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Site;
 
 use Illuminate\Http\Request;
 
@@ -15,21 +16,15 @@ class SiteController extends Controller
         ];
 
         $stats = [
-            'sites' => '+100 موقع أثري وسياحي',
+            'sites' => Site::count() . ' موقع أثري وسياحي',
             'visitors' => '5 مليون سائح سنوياً',
             'heritage' => '6 مواقع مسجلة في اليونسكو'
         ];
 
-        $dataController = new informationController();
-        $allData = $dataController->info();
+        $sites = Site::latest()->take(3)->get();
 
-        $sites = $allData['sites'];
-        $tips = $allData['tips'];
-
-        return view('home', compact('heroData', 'stats', 'sites', 'tips'));
+        return view('home', compact('heroData', 'stats', 'sites'));
     }
-
-
     public function index(Request $request)
     {
         //

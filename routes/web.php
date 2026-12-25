@@ -11,10 +11,10 @@ Route::get('/', [SiteController::class, 'home'])->name('home');
 
 Route::get('/sites', [IndexController::class, 'index'])->name('sites.index');
 
-Route::get('/sites/{id}', [ShowController::class, 'show'])->name('sites.show');
+Route::get('/sites/{site}', [ShowController::class, 'show'])->name('sites.show');
 
 Route::get('/tips', [TipsController::class, 'tips'])->name('sites.tips');
 
 Route::get('/governorates', [GovernorateController::class, 'index'])->name('governorates.index');
 
-Route::resource('sites', SiteController::class);
+Route::resource('sites', SiteController::class)->except(['index', 'show']);
