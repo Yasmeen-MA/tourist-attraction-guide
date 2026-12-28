@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Site;
 
 class SiteController extends Controller
 {
@@ -51,17 +52,45 @@ class SiteController extends Controller
     }
 
     public function edit(Site $site)
-    {
-        //
-    }
+{
+    return view('sites.edit', compact('site'));
+}
 
-    public function update(Request $request, Site $site)
-    {
-        //
-    }
+   
+public function update(Request $request, Site $site)
+{
+    $validatedData = $request->validate([
+        'name' => 'required|string|max:150',
+        'region' => 'required|in:north,middle,south',
+        'type' => 'required|in:natural,historical,therapeutic',
+        'governorate' => 'required|string|max:100',
+        'image' => 'nullable|string',
+        'description' => 'required|string',
+    ], [
+        'name.required' => 'اسم الموقع مطلوب.',
+        'name.max' => 'اسم الموقع يجب ألا يتجاوز 150 حرفاً.',
+        'region.required' => 'يرجى اختيار المنطقة.',
+        'region.in' => 'المنطقة المختارة غير صحيحة.',
+        'type.required' => 'يرجى اختيار نوع الموقع.',
+        'type.in' => 'نوع الموقع المختار غير صحيح.',
+        'governorate.required' => 'اسم المحافظة مطلوب.',
+        'governorate.max' => 'اسم المحافظة طويل جداً.',
+        'description.required' => 'وصف الموقع مطلوب.',
+    ]);
 
-    public function destroy(Site $site)
-    {
-        //
-    }
+    $site->update($validatedData);
+
+    return redirect()
+        ->route('sites.index')
+        ->with('success', 'تم تحديث بيانات الموقع بنجاح.');
+}
+
+public function destroy(Site $site)
+{
+    $site->delete();
+
+    return redirect()
+        ->route('sites.index')
+        ->with('success', 'تم حذف الموقع بنجاح.');
+}
 }

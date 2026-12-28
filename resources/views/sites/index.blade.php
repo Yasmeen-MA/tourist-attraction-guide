@@ -35,7 +35,7 @@
 
         <div class="row g-4">
             @forelse($sites as $site)
-                <x-site-card :item="$site" />
+               <x-site-card :item="$site" :show-actions="true" />
             @empty
                 <div class="col-12 text-center">
                     <p class="text-muted">لا توجد مواقع تطابق خيارات البحث.</p>

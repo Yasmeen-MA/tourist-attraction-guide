@@ -17,4 +17,8 @@ Route::get('/tips', [TipsController::class, 'tips'])->name('sites.tips');
 
 Route::get('/governorates', [GovernorateController::class, 'index'])->name('governorates.index');
 
-Route::resource('sites', SiteController::class);
+Route::resource('sites', SiteController::class)->only([
+    'edit',
+    'update',
+    'destroy'
+]);

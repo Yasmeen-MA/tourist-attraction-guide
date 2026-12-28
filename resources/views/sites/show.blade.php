@@ -13,8 +13,8 @@
                 {{-- Site Image --}}
                 <div class="mb-4">
                     <img
-                        src="{{ $site['image'] }}"
-                        alt="{{ $site['name'] }}"
+                        src="{{ $site->image }}"
+                        alt="{{ 	$site->name }}"
                         class="img-fluid w-100 rounded-4 shadow"
                         style="height: 420px; object-fit: cover;"
                     >
@@ -32,11 +32,11 @@
                         <div class="d-flex flex-wrap gap-2 mb-4">
 
                             <span class="badge bg-success fs-6 p-2">
-                                {{ $site['governorate'] }}
+                                {{ $site->governorate }}
                             </span>
 
                             <span class="badge bg-primary fs-6 p-2">
-                                @switch($site['region'])
+                                @switch($site->region)
                                     @case('north')
                                         الشمال
                                         @break
@@ -50,7 +50,7 @@
                             </span>
 
                             <span class="badge bg-warning text-dark fs-6 p-2">
-                                @switch($site['type'])
+                                @switch($site->type)
                                     @case('historical')
                                         تاريخي
                                         @break
@@ -72,7 +72,7 @@
                         </h4>
 
                         <p class="text-secondary fs-5 lh-lg">
-                            {{ $site['description'] }}
+                            {{ $site->description }}
                         </p>
 
                         <a href="{{ route('sites.index') }}"
