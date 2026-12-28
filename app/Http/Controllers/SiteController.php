@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Site;
 use Illuminate\Http\Request;
 
 class SiteController extends Controller
@@ -36,14 +36,28 @@ class SiteController extends Controller
     }
 
     public function create()
-    {
-        //
-    }
+{
+    return view('sites.create');
+}
 
-    public function store(Request $request)
-    {
-        //
-    }
+    
+public function store(Request $request)
+{
+    $validated = $request->validate([
+        'name' => 'required|string|max:150',
+        'region' => 'required|in:north,middle,south',
+        'type' => 'required|in:natural,historical,therapeutic',
+        'governorate' => 'required|string|max:100',
+        'image' => 'nullable|url',
+        'description' => 'required|string',
+    ]);
+
+    Site::create($validated);
+
+    return redirect()->route('sites.index')
+        ->with('success', 'تمت إضافة الموقع السياحي بنجاح');
+}
+
 
     public function show(Site $site)
     {
