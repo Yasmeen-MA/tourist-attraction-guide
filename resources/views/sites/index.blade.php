@@ -4,6 +4,11 @@
     <div class="container py-5">
 
         <h1 class="text-center fw-bold mb-4">المواقع السياحية في الأردن</h1>
+        <div class="text-end mb-4">
+    <a href="{{ route('sites.create') }}" class="btn btn-primary">
+        + إضافة موقع سياحي جديد
+    </a>
+</div>
 
         <form method="GET" action="{{ route('sites.index') }}" class="row g-3 mb-5">
 
