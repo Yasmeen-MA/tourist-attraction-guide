@@ -23,7 +23,20 @@ class SiteController extends Controller
         $dataController = new informationController();
         $allData = $dataController->info();
 
-        $sites = $allData['sites'];
+      $sites = collect($allData['sites'])
+    ->map(function ($site) {
+        $dbSite = Site::where('name', $site['name'])->first();
+
+        if (!$dbSite) {
+            return null;
+        }
+
+        $site['id'] = $dbSite->id;
+        return $site;
+    })
+    ->filter()
+    ->values()
+    ->all();
         $tips = $allData['tips'];
 
         return view('home', compact('heroData', 'stats', 'sites', 'tips'));

@@ -18,13 +18,14 @@ class SiteFactory extends Factory
         ];
 
         $region = fake()->randomElement(array_keys($governorates));
+        $type = fake()->randomElement(['natural', 'historical', 'therapeutic']);
 
         return [
             'name' => 'موقع سياحي ' . fake()->unique()->numberBetween(1, 10000),
             'region' => $region,
-            'type' => fake()->randomElement(['natural', 'historical', 'therapeutic']),
+            'type' => $type,
             'governorate' => fake()->randomElement($governorates[$region]),
-            'image' => null,
+            'image' => $type . '.jpg',
             'description' => 'موقع سياحي تجريبي في الأردن.',
         ];
     }
