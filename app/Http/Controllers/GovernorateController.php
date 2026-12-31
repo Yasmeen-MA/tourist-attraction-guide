@@ -2,30 +2,29 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Site;
 use Illuminate\Http\Request;
 
 class GovernorateController extends Controller
 {
     public function index(Request $request)
     {
-        $dataController = new InformationController();
-        $allData = $dataController->info();
-        $sites = $allData['sites'];
-
-        $governorates = array_unique(
-            array_column($sites, 'governorate')
-        );
+        $governorates = Site::distinct()
+            ->pluck('governorate')
+            ->toArray();
 
         $selectedGovernorate = $request->input('governorate');
 
+        $query = Site::query();
+
         if ($request->filled('governorate')) {
-            $sites = array_filter($sites, function ($site) use ($selectedGovernorate) {
-                return $site['governorate'] === $selectedGovernorate;
-            });
+            $query->where('governorate', $selectedGovernorate);
         }
 
+        $sites = $query->get()->toArray();
+
         return view('governorates.index', [
-            'sites' => array_values($sites),
+            'sites' => $sites,
             'governorates' => $governorates,
             'selectedGovernorate' => $selectedGovernorate
         ]);
