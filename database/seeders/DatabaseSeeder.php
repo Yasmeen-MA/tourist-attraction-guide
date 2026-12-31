@@ -23,5 +23,6 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
         Site::factory(15)->create();
+        $this->call(OriginalSitesSeeder::class);
     }
 }

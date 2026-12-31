@@ -55,11 +55,17 @@
 
                 <div class="card h-100 shadow-sm">
 
-                    <img src="{{ $site['image'] }}"
-                         class="card-img-top"
-                         alt="{{ $site['name'] }}"
-                         style="height: 220px; object-fit: cover;">
-
+                  @if(!empty($site['image']))
+    <img src="{{ $site['image'] }}"
+         class="card-img-top"
+         alt="{{ $site['name'] }}"
+         style="height: 220px; object-fit: cover;">
+@else
+    <div class="bg-light d-flex align-items-center justify-content-center text-muted"
+         style="height: 220px;">
+        لا توجد صورة
+    </div>
+@endif
                     <div class="card-body">
 
                         <h5 class="card-title">
